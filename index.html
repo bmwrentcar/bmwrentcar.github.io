@@ -307,7 +307,7 @@ const views = {front:'спереди','front-left':'спереди слева','
 const src = (car, name) => `assets/${car.id}/${name}.webp`;
 const money = v => v.toLocaleString('ru-RU') + ' BYN';
 
-let ci = 0, ai = 0;
+let ci = Math.max(0, cars.findIndex(c => c.id === 'm8')), ai = 0; // при открытии сайта первой показываем M8
 const car = () => cars[ci];
 
 /* ---------- поворот машины ---------- */
