@@ -106,6 +106,7 @@ header nav a.phone{color:var(--fg);display:inline-flex;align-items:center;min-he
 .bar{height:3px;background:#ffffff17;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .pricetag{text-align:right}
+@media (max-width:900px){.pricetag .bar{display:none}}
 
 @media (max-width:900px){
   .garage{justify-content:flex-start;min-height:auto}
@@ -167,7 +168,6 @@ dialog[open]{display:grid;grid-template-rows:auto 1fr auto;animation:open .55s c
 .logo span{color:var(--acc2)}
 .logo span{color:#fff}
 .btn:hover{background:#ec3a48}
-header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#3F8AE2 0 33.3%,#0F2F6B 33.3% 66.6%,#DC1F2E 66.6%);opacity:.9}
 .bar i{background:linear-gradient(90deg,#3F8AE2,#0F2F6B 45%,#DC1F2E)!important}
 .features div{border-top:2px solid #3F8AE2!important}
 .features div:nth-child(2n){border-top-color:#DC1F2E!important}
@@ -199,6 +199,15 @@ html[data-theme="light"] .btn.ghost:hover{border-color:var(--fg)}
 html[data-theme="light"] input,html[data-theme="light"] select{border-color:#b8c0cf;color-scheme:light}
 html[data-theme="light"] dialog{--fg:#f4f4f6;--mute:#9aa0ad;--line:#222733;color:#f4f4f6}
 html[data-theme="light"] .tier,html[data-theme="light"] .terms,html[data-theme="light"] .calc,html[data-theme="light"] form{box-shadow:0 1px 0 #0f1b3310}
+/* подиум по ракурсу машины: наклонный эллипс, свет на полу и контактная тень */
+.floorlight{display:none}
+.ring{left:7%;right:auto;width:86%;top:50%;bottom:auto;height:46%;transform:rotate(-12deg);border:1px solid #ffffff3a;border-top-color:#ffffff14;background:radial-gradient(ellipse at 50% 50%,#3F8AE240 0,#3F8AE218 42%,#3F8AE200 70%);box-shadow:0 0 60px #3f8ae233 inset}
+.turn img.shade{opacity:.6!important;transform:translate(1.2%,-2%) scaleY(.2) skewX(-42deg)!important;transform-origin:50% 90%;filter:brightness(0) blur(5px);z-index:-1;transition:none}
+html[data-theme="light"] .ring{border-color:#0f1b3335;border-top-color:#0f1b3314;background:radial-gradient(ellipse at 50% 50%,#2B6FC933 0,#2B6FC912 42%,#2B6FC900 70%);box-shadow:0 0 60px #2b6fc926 inset}
+html[data-theme="light"] .turn img.shade{opacity:.38!important}
+/* брендированная полоска под шапкой: едет за текстом и машиной, поэтому над ними «прозрачная» */
+.mstripe{position:fixed;left:0;right:0;top:var(--hh,64px);height:3px;z-index:1;pointer-events:none;opacity:.9;background:linear-gradient(90deg,#3F8AE2 0 33.3%,#0F2F6B 33.3% 66.6%,#DC1F2E 66.6%)}
+.block .wrap,footer .wrap{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -215,6 +224,7 @@ html[data-theme="light"] .tier,html[data-theme="light"] .terms,html[data-theme="
     </button>
   </nav>
 </header>
+<div class="mstripe" aria-hidden="true"></div>
 
 <main>
 <section class="garage" id="garage">
@@ -315,19 +325,19 @@ const cars = [
     angles:[
       {id:'front-left', hots:[[68,32,'cockpit','Сесть за руль']]}
     ],
-    stats:[['Мощность','265 л.с.',42],['Двигатель','3,0 дизель'],['Привод','Полный'],['Коробка','Автомат']],
+    stats:[['Мощность','265 л.с.',42],['Крутящий момент','620 Н·м',74],['0–100 км/ч','6,5 с',55],['Привод','xDrive',100]],
     rates:[750,710,675,640], deposit:800, extra:'0,50', age:21, exp:3,
     quick:[['cockpit','Сесть за руль']],
     photos:[['cockpit','Место водителя'],['dashboard','Передняя панель'],['steering','Руль и приборы'],['front-seat','Переднее сиденье'],['multimedia','Мультимедиа и климат'],
       ['selector','Селектор и управление'],['speaker','Акустика Harman Kardon'],['door','Дверь водителя'],['rear-door','Задняя дверь открыта'],['rear-seats','Задний ряд'],
       ['rear-climate','Климат второго ряда'],['roof','Панорамная крыша']],
     features:[['Красный кожаный салон','Тёмный кузов и красная кожа.'],['Панорамная крыша','Стеклянная крыша над обоими рядами.'],
-      ['Камеры по кругу','Вид сверху и сзади на экране при парковке.'],['Полный привод','Кроссовер-купе на каждый сезон.']] },
+      ['Камеры по кругу','Вид сверху и сзади на экране при парковке.'],['Дизель 3,0 и xDrive','Автомат, полный привод, кроссовер-купе на каждый сезон.']] },
   { id:'m8', short:'M8', name:'BMW M8', sub:'Competition Gran Coupe', over:'Аренда в Минске · 2021', ghost:'M8', start:0,
     angles:[
       {id:'front-left', hots:[[72,29,'cockpit','Сесть за руль']]}
     ],
-    stats:[['Мощность','625 л.с.',100],['Крутящий момент','750 Н·м',90],['0–100 км/ч','3,2 с',95],['Привод','M xDrive']],
+    stats:[['Мощность','625 л.с.',100],['Крутящий момент','750 Н·м',90],['0–100 км/ч','3,2 с',95],['Привод','M xDrive',100]],
     rates:[1750,1660,1575,1490], deposit:2000, extra:'1,50', age:23, exp:5,
     quick:[['cockpit','Сесть за руль']],
     photos:[['cockpit','Место водителя'],['driver-view','Вид от водителя'],['steering','M-руль'],['cluster','Цифровая панель'],['front-seats','Передний ряд'],
@@ -340,13 +350,13 @@ const cars = [
     angles:[
       {id:'front-left', hots:[[68,33,'cockpit','Сесть за руль']]}
     ],
-    stats:[['Мощность','530 л.с.',85],['Двигатель','4,4 бензин'],['Привод','Полный'],['Коробка','Автомат']],
+    stats:[['Мощность','530 л.с.',85],['Крутящий момент','750 Н·м',90],['0–100 км/ч','4,3 с',82],['Привод','xDrive',100]],
     rates:[900,855,810,765], deposit:1000, extra:'0,70', age:23, exp:5,
     quick:[['cockpit','Сесть за руль']],
     photos:[['cockpit','Место водителя'],['cluster','Приборная панель'],['multimedia','Мультимедиа и климат'],['door','Дверь и акустика'],
       ['rear-seats','Задний ряд'],['rear-door','Задняя дверь открыта'],['roof','Панорамная крыша']],
     features:[['Красный кожаный салон','Графитовый кузов и красная кожа.'],['Панорамная крыша','Стеклянная крыша над обоими рядами.'],
-      ['M-пакет','Спортивный руль, шильдик M50i и бронзовая окантовка решётки.'],['Два комплекта колёс','Новая зимняя резина и летний комплект.']] }
+      ['Бензин 4,4 и M-пакет','Автомат, спортивный руль, шильдик M50i и бронзовая окантовка решётки.'],['Два комплекта колёс','Новая зимняя резина и летний комплект.']] }
 ];
 const views = {front:'спереди','front-left':'спереди слева','front-right':'спереди справа',side:'сбоку','side-left':'сбоку слева','side-right':'сбоку справа',rear:'сзади','rear-left':'сзади слева','rear-right':'сзади справа'};
 const src = (car, name) => `assets/${car.id}/${name}.webp`;
@@ -359,7 +369,8 @@ const car = () => cars[ci];
 function showAngle(i){
   const c = car(), n = c.angles.length;
   ai = (i + n) % n;
-  [...$('turn').querySelectorAll('img')].forEach((f, k) => { f.classList.toggle('on', k === ai); f.setAttribute('aria-hidden', k !== ai); });
+  const sh = $('turn').querySelector('.shade'); if (sh) sh.src = src(c, c.angles[ai].id);
+  [...$('turn').querySelectorAll('img:not(.shade)')].forEach((f, k) => { f.classList.toggle('on', k === ai); f.setAttribute('aria-hidden', k !== ai); });
   $('ring').style.setProperty('--dot', (12 + 76 * ai / Math.max(1, n - 1)) + '%');
   $('ring').classList.toggle('single', n < 2);
   document.querySelector('.hint').textContent = n < 2 ? 'Нажмите на точку — откроются фото салона' : 'Зажмите машину и ведите — она повернётся';
@@ -381,7 +392,7 @@ function render(){
   $('name').textContent = c.name;
   $('sub').textContent = c.sub;
   document.querySelectorAll('.carname').forEach(e => e.textContent = c.name);
-  $('turn').innerHTML = c.angles.map(a => `<img src="${src(c, a.id)}" alt="${c.name}, вид ${views[a.id]}" draggable="false">`).join('');
+  $('turn').innerHTML = c.angles.map(a => `<img src="${src(c, a.id)}" alt="${c.name}, вид ${views[a.id]}" draggable="false">`).join('') + `<img class="shade" src="${src(c, c.angles[0].id)}" alt="" aria-hidden="true" draggable="false">`;
   showAngle(c.start);
   [...$('tabs').children].forEach((t, k) => t.setAttribute('aria-pressed', k === ci));
   [['carPrev', ci - 1], ['carNext', ci + 1]].forEach(([id, k]) => {
@@ -391,7 +402,7 @@ function render(){
   });
   $('actions').innerHTML = c.quick.map(([id, t]) => `<button class="btn ghost" data-open="${id}">${t}</button>`).join('');
   $('hud').innerHTML = c.stats.map(([k, v, w]) => `<div class="stat"><small>${k}</small><b>${v}</b><div class="bar"><i style="width:${w || 0}%"></i></div></div>`).join('')
-    + `<div class="pricetag"><small class="m">1–3 суток</small><div class="stat"><b>${money(c.rates[0])}<span class="m" style="font-size:13px"> / сутки</span></b></div></div>`;
+    + `<div class="pricetag"><div class="stat"><b>${money(c.rates[0])}<span class="m" style="font-size:13px"> / сутки</span></b><div class="bar" style="visibility:hidden"></div></div></div>`;
   $('gallery').innerHTML = c.photos.slice(0, 8).map(([id, t], i) =>
     `<button class="shot ${i < 2 ? 'big' : ''}" data-open="${id}"><img src="${src(c, id)}" alt="${c.name}: ${t.toLowerCase()}" loading="lazy" width="1200" height="900"><span>${t}</span></button>`).join('');
   $('features').innerHTML = c.features.map(([h, p]) => `<div><h3>${h}</h3><p class="m">${p}</p></div>`).join('');
@@ -529,6 +540,15 @@ $('days').oninput = calc;
 $('form').onsubmit = e => { e.preventDefault(); $('sent').textContent = 'Приём заявок через сайт ещё не подключён: сообщение никуда не отправлено. Позвоните: +375 44 561-88-88.'; };
 
 render();
+
+/* полоска сидит прямо под шапкой, высота шапки на телефоне другая */
+(function(){
+  const h = document.querySelector('header.top');
+  const set = () => document.documentElement.style.setProperty('--hh', (h.offsetHeight - 1) + 'px');
+  set(); addEventListener('resize', set);
+  if (window.ResizeObserver) new ResizeObserver(set).observe(h);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+})();
 
 /* ---------- тема: как в настройках телефона, плюс ручной переключатель ---------- */
 (function(){
