@@ -105,7 +105,7 @@ header nav a.phone{color:var(--fg);display:inline-flex;align-items:center;min-he
 .stat small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .bar{height:3px;background:#ffffff17;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.pricetag{text-align:right}
+.pricetag{text-align:left}
 @media (max-width:900px){.pricetag .bar{display:none}}
 
 @media (max-width:900px){
@@ -402,7 +402,7 @@ function render(){
   });
   $('actions').innerHTML = c.quick.map(([id, t]) => `<button class="btn ghost" data-open="${id}">${t}</button>`).join('');
   $('hud').innerHTML = c.stats.map(([k, v, w]) => `<div class="stat"><small>${k}</small><b>${v}</b><div class="bar"><i style="width:${w || 0}%"></i></div></div>`).join('')
-    + `<div class="pricetag"><div class="stat"><b>${money(c.rates[0])}<span class="m" style="font-size:13px"> / сутки</span></b><div class="bar" style="visibility:hidden"></div></div></div>`;
+    + `<div class="pricetag"><div class="stat"><small>Сутки</small><b>${money(c.rates[0])}</b><div class="bar" style="visibility:hidden"></div></div></div>`;
   $('gallery').innerHTML = c.photos.slice(0, 8).map(([id, t], i) =>
     `<button class="shot ${i < 2 ? 'big' : ''}" data-open="${id}"><img src="${src(c, id)}" alt="${c.name}: ${t.toLowerCase()}" loading="lazy" width="1200" height="900"><span>${t}</span></button>`).join('');
   $('features').innerHTML = c.features.map(([h, p]) => `<div><h3>${h}</h3><p class="m">${p}</p></div>`).join('');
